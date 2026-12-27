@@ -4,7 +4,7 @@ Find a movie from a vague memory, like "guy runs across america" or "Mr. Takagi 
 
 **New here? Start with the blog post, [Finding a Movie You Can Only Half Remember](https://sachinfrayne.com/blogs/movie-vector.html).** It walks you through how the demo works, with links into this code.
 
-**Help with version 2:** it will add the modern movies, and it needs vaguer descriptions to test against. [Send yours](https://docs.google.com/forms/d/e/1FAIpQLSfEDYSOc4QsJ1Fv8-s56N2XjoroSc_jY4ZfkxkeXPWoQQC2sQ/viewform), it takes a minute.
+**Help with version 2:** it will add the modern movies, and it needs vaguer descriptions to test against. [Send yours](https://docs.google.com/forms/d/e/1FAIpQLSe9OpNKSkxtbi18Hmzc2Us7lEB-NeTj3mqTxZYVyt5NBTdbmQ/viewform), it takes a minute.
 
 ```text
 $ uv run movie.py search "guy runs across america"
@@ -93,7 +93,7 @@ uv run movie.py evaluate --holdout    # holdout.json
 | `judgments.json`, written by Claude (83) | 70 | 83 |
 | `holdout.json`, written by Claude (29) | 20 | 27 |
 
-Descriptions from real people are clearly harder, so those are the ones worth collecting. Add your own to the file, or [send them in](https://docs.google.com/forms/d/e/1FAIpQLSfEDYSOc4QsJ1Fv8-s56N2XjoroSc_jY4ZfkxkeXPWoQQC2sQ/viewform).
+Descriptions from real people are clearly harder, so those are the ones worth collecting. Add your own to the file, or [send them in](https://docs.google.com/forms/d/e/1FAIpQLSe9OpNKSkxtbi18Hmzc2Us7lEB-NeTj3mqTxZYVyt5NBTdbmQ/viewform).
 
 To compare embedding models without re-embedding two million subtitle chunks, embed only the plots with another model, then compare:
 
