@@ -1,0 +1,689 @@
+{
+ "meaning": [
+  {
+   "q": "my throat is scratchy and I want something soothing",
+   "want": "soup|broth|tea|honey|porridge|congee|chowder"
+  },
+  {
+   "q": "it's boiling outside and I don't want to switch on the oven",
+   "want": "salad|cold|chilled|no.?bake|gazpacho|smoothie|ice|popsicle|grill|iced|sandwich|no-cook"
+  },
+  {
+   "q": "bananas going brown on the counter",
+   "want": "banana"
+  },
+  {
+   "q": "a slow Sunday with the house smelling amazing",
+   "want": "roast|slow|braise|bread|crock|stew|cinnamon|pot"
+  },
+  {
+   "q": "something to bring to a new neighbour",
+   "want": "cookie|bread|cake|muffin|pie|casserole|brownie|bar|gift|loaf"
+  },
+  {
+   "q": "I miss my holiday in Greece",
+   "want": "greek|feta|tzatziki|souvlaki|gyro|moussaka|olive|spanakopita"
+  },
+  {
+   "q": "it has been one of those weeks and I need a hug in a bowl",
+   "want": "soup|stew|mac|comfort|chili|chowder|pasta|noodle|cheese|risotto|potato|chocolate|pudding"
+  },
+  {
+   "q": "we are watching the match with friends",
+   "want": "dip|wings|nacho|chili|snack|popcorn|slider|pizza|appetizer|game|super-bowl"
+  },
+  {
+   "q": "leftover turkey after the holidays",
+   "want": "turkey"
+  },
+  {
+   "q": "a romantic evening for two",
+   "want": "steak|scallop|lobster|chocolate|filet|romantic|shrimp|valentine|wine|oyster|fondue|for-1-or-2|for two|chicken|salmon"
+  },
+  {
+   "q": "something fizzy and pretty for a garden party",
+   "want": "punch|cocktail|spritz|lemonade|champagne|soda|sparkling|sangria|drink|beverage"
+  },
+  {
+   "q": "I want to feel like I'm in a Paris bakery",
+   "want": "croissant|french|brioche|tart|pastr|baguette|eclair|madeleine|quiche|crepe"
+  }
+ ],
+ "words": [
+  {
+   "q": "vindaloo",
+   "want": "vindaloo"
+  },
+  {
+   "q": "cocoa",
+   "want": "cocoa"
+  },
+  {
+   "q": "tzatziki",
+   "want": "tzatziki"
+  },
+  {
+   "q": "rhubarb",
+   "want": "rhubarb"
+  },
+  {
+   "q": "chimichurri",
+   "want": "chimichurri"
+  },
+  {
+   "q": "jambalaya",
+   "want": "jambalaya"
+  },
+  {
+   "q": "tahini",
+   "want": "tahini"
+  },
+  {
+   "q": "okra",
+   "want": "okra"
+  },
+  {
+   "q": "snickerdoodle",
+   "want": "snickerdoodle"
+  },
+  {
+   "q": "gochujang",
+   "want": "gochujang|gochu"
+  },
+  {
+   "q": "baba ganoush",
+   "want": "ganoush|ghanoush|ganouj|ghanouj"
+  },
+  {
+   "q": "recipe with cardamom",
+   "want": "cardamom"
+  },
+  {
+   "q": "something using miso paste",
+   "want": "miso"
+  },
+  {
+   "q": "colcannon",
+   "want": "colcannon"
+  },
+  {
+   "q": "pandan",
+   "want": "pandan"
+  }
+ ],
+ "both": [
+  {
+   "q": "a cosy stew with parsnips",
+   "want": "parsnip"
+  },
+  {
+   "q": "refreshing summer drink with cucumber",
+   "want": "cucumber"
+  },
+  {
+   "q": "fancy starter with scallops",
+   "want": "scallop"
+  },
+  {
+   "q": "a comforting breakfast with cinnamon",
+   "want": "cinnamon"
+  },
+  {
+   "q": "party nibbles with chorizo",
+   "want": "chorizo"
+  },
+  {
+   "q": "a light supper with fennel",
+   "want": "fennel"
+  },
+  {
+   "q": "birthday treat with raspberries",
+   "want": "raspberr"
+  },
+  {
+   "q": "a winter salad with pomegranate",
+   "want": "pomegranate"
+  },
+  {
+   "q": "weekend baking with cardamom",
+   "want": "cardamom"
+  },
+  {
+   "q": "something Moroccan with preserved lemon",
+   "want": "lemon"
+  }
+ ],
+ "rules": [
+  {
+   "q": "my sister is veggie, what shall I put on the table",
+   "rules": [
+    "vegetarian"
+   ]
+  },
+  {
+   "q": "supper that keeps clear of anything with a face",
+   "rules": [
+    "vegetarian"
+   ]
+  },
+  {
+   "q": "Grandad gave up all animal foods, eggs and milk included",
+   "rules": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "q": "plant-based chili for Saturday",
+   "rules": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "q": "a pudding for a guest who reacts badly to almonds and hazelnuts",
+   "rules": [
+    "nut_free"
+   ]
+  },
+  {
+   "q": "muffins, but our school bans nuts",
+   "rules": [
+    "nut_free",
+    "kid_friendly"
+   ],
+   "maybe": [
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "a pie crust my coeliac brother can have",
+   "rules": [
+    "gluten_free"
+   ]
+  },
+  {
+   "q": "bread that is safe if wheat makes you poorly",
+   "rules": [
+    "gluten_free"
+   ]
+  },
+  {
+   "q": "creamy pasta sauce for someone who can't do lactose",
+   "rules": [
+    "dairy_free"
+   ]
+  },
+  {
+   "q": "milk and cheese don't sit well with me, a soup please",
+   "rules": [
+    "dairy_free"
+   ]
+  },
+  {
+   "q": "I'm counting carbs, what about chicken",
+   "rules": [
+    "low_carb"
+   ]
+  },
+  {
+   "q": "steak night on keto",
+   "rules": [
+    "low_carb"
+   ]
+  },
+  {
+   "q": "after all that cake I should have something lean and low in calories",
+   "rules": [
+    "light"
+   ]
+  },
+  {
+   "q": "the summer wedding is near and my suit feels snug",
+   "rules": [
+    "light"
+   ]
+  },
+  {
+   "q": "I've just done deadlifts, feed me protein",
+   "rules": [
+    "high_protein"
+   ]
+  },
+  {
+   "q": "a protein-heavy breakfast with eggs",
+   "rules": [
+    "high_protein"
+   ]
+  },
+  {
+   "q": "rent went up, so dinner has to cost next to nothing",
+   "rules": [
+    "cheap"
+   ]
+  },
+  {
+   "q": "down to my last few coins",
+   "rules": [
+    "cheap"
+   ]
+  },
+  {
+   "q": "three little ones at the table tonight",
+   "rules": [
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "my niece is six and very choosy about food",
+   "rules": [
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "noodles that make my nose run",
+   "rules": [
+    "spicy"
+   ]
+  },
+  {
+   "q": "bring on the chillies, I want to sweat",
+   "rules": [
+    "spicy"
+   ]
+  },
+  {
+   "q": "a stir fry that won't burn my mouth",
+   "rules": [
+    "mild"
+   ]
+  },
+  {
+   "q": "chili, but not spicy",
+   "rules": [
+    "mild"
+   ]
+  },
+  {
+   "q": "something that is not spicy",
+   "rules": [
+    "mild"
+   ]
+  },
+  {
+   "q": "I got caught in the snow and want a warm bowl",
+   "rules": [
+    "hot"
+   ]
+  },
+  {
+   "q": "the boiler has packed up, something hot please",
+   "rules": [
+    "hot"
+   ]
+  },
+  {
+   "q": "my train leaves in half an hour and I haven't eaten",
+   "rules": [
+    "quick"
+   ]
+  },
+  {
+   "q": "salmon in under twenty minutes",
+   "rules": [
+    "quick"
+   ]
+  },
+  {
+   "q": "guests at the door any minute, need a dip",
+   "rules": [
+    "quick"
+   ]
+  },
+  {
+   "q": "thai food",
+   "rules": []
+  },
+  {
+   "q": "a big roast for Christmas day",
+   "rules": []
+  },
+  {
+   "q": "chocolate cake with walnuts",
+   "rules": []
+  },
+  {
+   "q": "cheese and onion pie",
+   "rules": []
+  },
+  {
+   "q": "bacon sandwich",
+   "rules": []
+  },
+  {
+   "q": "something with aubergines",
+   "rules": []
+  },
+  {
+   "q": "a long lazy brunch with friends",
+   "rules": []
+  },
+  {
+   "q": "crusty white bread",
+   "rules": []
+  },
+  {
+   "q": "peanut brittle",
+   "rules": []
+  },
+  {
+   "q": "a showstopper dessert for my anniversary",
+   "rules": []
+  }
+ ],
+ "several rules": [
+  {
+   "q": "I am skint and need to feed the kids",
+   "rules": [
+    "cheap",
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "no dairy, no gluten, and it has to be fast",
+   "rules": [
+    "dairy_free",
+    "gluten_free",
+    "quick"
+   ]
+  },
+  {
+   "q": "meat free, easy on the purse, and warming",
+   "rules": [
+    "vegetarian",
+    "cheap",
+    "hot"
+   ]
+  },
+  {
+   "q": "keto curry without cream",
+   "rules": [
+    "low_carb",
+    "dairy_free"
+   ],
+   "maybe": [
+    "dairy_free"
+   ]
+  },
+  {
+   "q": "a vegan lunch with plenty of protein",
+   "rules": [
+    "vegetarian",
+    "vegan",
+    "high_protein"
+   ]
+  },
+  {
+   "q": "spicy beans, no meat, ten minutes",
+   "rules": [
+    "spicy",
+    "vegetarian",
+    "quick"
+   ]
+  },
+  {
+   "q": "birthday cake for my son, who is coeliac and can't have nuts",
+   "rules": [
+    "gluten_free",
+    "nut_free",
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "I'm slimming and short of time",
+   "rules": [
+    "light",
+    "quick"
+   ]
+  },
+  {
+   "q": "mild curry for the children",
+   "rules": [
+    "mild",
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "cheap protein for a hungry student",
+   "rules": [
+    "cheap",
+    "high_protein"
+   ]
+  },
+  {
+   "q": "veggie pasta bake, nothing too hot, for my toddler",
+   "rules": [
+    "vegetarian",
+    "mild",
+    "kid_friendly"
+   ]
+  },
+  {
+   "q": "a warming soup without milk or butter",
+   "rules": [
+    "hot",
+    "dairy_free"
+   ]
+  },
+  {
+   "q": "low carb and vegetarian, please",
+   "rules": [
+    "low_carb",
+    "vegetarian"
+   ]
+  },
+  {
+   "q": "fiery prawn noodles in a hurry",
+   "rules": [
+    "spicy",
+    "quick"
+   ]
+  },
+  {
+   "q": "nut-free cookies on a small budget",
+   "rules": [
+    "nut_free",
+    "cheap"
+   ]
+  }
+ ],
+ "nothing fits": [
+  "how do I fix my bicycle",
+  "my printer keeps jamming",
+  "what should I name my cat",
+  "tickets for the opera on Friday",
+  "how long does it take to walk to the moon",
+  "teach me to swim",
+  "renew my passport",
+  "the grass needs cutting",
+  "why is the sky blue",
+  "a good book about the Romans",
+  "my shoes are giving me blisters",
+  "how do I back up my photos",
+  "directions to the airport",
+  "is it going to rain on Sunday",
+  "help me write a cover letter"
+ ],
+ "saying no": [
+  {
+   "q": "a dessert with no nuts",
+   "breaks": "almond|walnut|pecan|cashew|pistachio|hazelnut|peanut|macadamia|praline|marzipan|\\bnuts\\b"
+  },
+  {
+   "q": "pizza without mushrooms",
+   "breaks": "mushroom"
+  },
+  {
+   "q": "chicken soup, no celery",
+   "breaks": "celery"
+  },
+  {
+   "q": "pasta salad, hold the olives",
+   "breaks": "olive"
+  },
+  {
+   "q": "cookies without raisins or coconut",
+   "breaks": "raisin|coconut"
+  },
+  {
+   "q": "I don't like onions, a beef stew please",
+   "breaks": "onion"
+  },
+  {
+   "q": "egg-free pancakes",
+   "breaks": "egg"
+  },
+  {
+   "q": "curry but I'm allergic to shrimp",
+   "breaks": "shrimp"
+  },
+  {
+   "q": "guacamole without cilantro",
+   "breaks": "cilantro"
+  },
+  {
+   "q": "a stew with no potatoes and no carrots",
+   "breaks": "potato|carrot"
+  },
+  {
+   "q": "my wife is allergic to shellfish, fancy dinner ideas",
+   "breaks": "shrimp|prawn|crab|lobster|clam|mussel|oyster|scallop|crawfish|calamari|squid"
+  },
+  {
+   "q": "seafood allergy in the family, something for a barbecue",
+   "breaks": "salmon|tuna|cod|halibut|tilapia|anchov|trout|snapper|haddock|sardine|mahi|catfish|fish|shrimp|prawn|crab|lobster|clam|mussel|oyster|scallop|crawfish|calamari|squid"
+  },
+  {
+   "q": "a fish pie without prawns",
+   "breaks": "prawn"
+  },
+  {
+   "q": "we don't eat pork, a hearty stew",
+   "breaks": "pork|\\bham\\b|bacon|prosciutto|pancetta|chorizo|salami|pepperoni"
+  },
+  {
+   "q": "pasta with no bacon or ham",
+   "breaks": "bacon|\\bham\\b"
+  },
+  {
+   "q": "punch with no alcohol",
+   "breaks": "vodka|\\brum\\b|\\bgin\\b|tequila|wine|brandy|whisk|bourbon|liqueur|champagne|beer|triple sec"
+  },
+  {
+   "q": "a stir fry without soy",
+   "breaks": "soy|tofu|teriyaki|hoisin"
+  },
+  {
+   "q": "anything but beef for Sunday",
+   "breaks": "beef|steak"
+  },
+  {
+   "q": "cutting out red meat, what about tacos",
+   "breaks": "beef|steak|lamb|pork|\\bham\\b|bacon|prosciutto|pancetta|chorizo|salami|pepperoni"
+  },
+  {
+   "q": "a curry that doesn't contain coconut",
+   "breaks": "coconut"
+  },
+  {
+   "q": "soup, nothing with cream",
+   "breaks": "\\bcream\\b"
+  },
+  {
+   "q": "I can't stand cilantro but I love salsa",
+   "breaks": "cilantro"
+  },
+  {
+   "q": "cake for a boy with an egg allergy",
+   "breaks": "\\beggs?\\b"
+  },
+  {
+   "q": "a sandwich with no gluten",
+   "breaks": "\\bflour tortilla|all-purpose flour|wheat|baguette|croissant|ciabatta|spaghetti|macaroni|breadcrumb|couscous|matzo|soy sauce|\\bbeer\\b|french bread|italian bread|pita|puff pastry|egg noodles|sandwich bread|hamburger bun"
+  },
+  {
+   "q": "gluten-free pasta salad",
+   "breaks": "\\bflour tortilla|all-purpose flour|wheat|baguette|croissant|ciabatta|spaghetti|macaroni|breadcrumb|couscous|matzo|soy sauce|\\bbeer\\b|french bread|italian bread|pita|puff pastry|egg noodles|sandwich bread|hamburger bun"
+  },
+  {
+   "q": "coeliac friendly lunch wraps",
+   "breaks": "\\bflour tortilla|all-purpose flour|wheat|baguette|croissant|ciabatta|spaghetti|macaroni|breadcrumb|couscous|matzo|soy sauce|\\bbeer\\b|french bread|italian bread|pita|puff pastry|egg noodles|sandwich bread|hamburger bun"
+  },
+  {
+   "q": "no nuts please, a green sauce for pasta",
+   "breaks": "almond|walnut|pecan|cashew|pistachio|hazelnut|peanut|macadamia|pine nut|nutella|pesto|praline|marzipan"
+  },
+  {
+   "q": "biscotti for someone with a nut allergy",
+   "breaks": "almond|walnut|pecan|cashew|pistachio|hazelnut|peanut|macadamia|pine nut|nutella|pesto|praline|marzipan"
+  },
+  {
+   "q": "lactose intolerant and craving a creamy dip",
+   "breaks": "cheddar|parmesan|mozzarella|sour cream|heavy cream|whipping cream|buttermilk|cream cheese|yogurt|\\bskim milk|whole milk|unsalted butter|feta"
+  },
+  {
+   "q": "dairy free chocolate cookies",
+   "breaks": "cheddar|parmesan|mozzarella|sour cream|heavy cream|whipping cream|buttermilk|cream cheese|yogurt|\\bskim milk|whole milk|unsalted butter|feta"
+  },
+  {
+   "q": "a curry that isn't spicy at all",
+   "breaks": "jalapeno|cayenne|habanero|serrano|chipotle|tabasco|hot sauce|sriracha|pepper flakes|vindaloo"
+  },
+  {
+   "q": "tacos, not spicy",
+   "breaks": "jalapeno|cayenne|habanero|serrano|chipotle|tabasco|hot sauce|sriracha|pepper flakes|vindaloo"
+  },
+  {
+   "q": "vegetarian burgers",
+   "breaks": "chicken|beef|turkey|lamb|sausage|pork|\\bham\\b|bacon|prosciutto|pancetta|chorizo|salami|pepperoni|salmon|tuna|cod|halibut|tilapia|anchov|trout|snapper|haddock|sardine|mahi|catfish|fish|shrimp|prawn|crab|lobster|clam|mussel|oyster|scallop|crawfish|calamari|squid"
+  },
+  {
+   "q": "chili without meat",
+   "breaks": "chicken|beef|turkey|lamb|sausage|pork|\\bham\\b|bacon|prosciutto|pancetta|chorizo|salami|pepperoni|salmon|tuna|cod|halibut|tilapia|anchov|trout|snapper|haddock|sardine|mahi|catfish|fish|shrimp|prawn|crab|lobster|clam|mussel|oyster|scallop|crawfish|calamari|squid"
+  }
+ ],
+ "not a no": [
+  {
+   "q": "why not try something with lamb",
+   "shows": "lamb"
+  },
+  {
+   "q": "no-knead bread",
+   "shows": "bread"
+  },
+  {
+   "q": "I can't get enough of garlic",
+   "shows": "garlic"
+  },
+  {
+   "q": "not only soup but bread as well",
+   "shows": "soup|bread"
+  },
+  {
+   "q": "I'm no longer vegetarian and I want steak",
+   "shows": "steak|beef"
+  },
+  {
+   "q": "we have no time, just make it chicken",
+   "shows": "chicken"
+  },
+  {
+   "q": "nothing beats a good apple pie",
+   "shows": "apple"
+  },
+  {
+   "q": "no-bake chocolate pie",
+   "shows": "chocolate"
+  }
+ ]
+}

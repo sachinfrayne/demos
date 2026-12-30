@@ -1,0 +1,10 @@
+# Local Qdrant for the Recipe Search demo. Works with `docker compose up -d` or `podman compose up -d`.
+# It uses its own port, so it can run next to the other demos.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: recipe-search-demo-qdrant
+    ports:
+      - "127.0.0.1:6353:6333"
+    volumes:
+      - ./data/qdrant_storage:/qdrant/storage:Z
