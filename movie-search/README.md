@@ -25,11 +25,28 @@ $ uv run movie.py search "guy runs across america"
 
 You need [uv](https://docs.astral.sh/uv/) and Docker or Podman. About 20 GB of free disk for everything.
 
+Start Qdrant and install the demo. With Podman, use `podman compose up -d` instead:
+
 ```bash
-docker compose up -d              # or: podman compose up -d
+docker compose up -d
 uv sync
-uv run movie.py download      # about 2 hours; reads 14 GB, keeps about 2.5 GB
-uv run movie.py ingest        # about 3 hours on an Apple silicon Mac, longer on CPU only
+```
+
+Download the data. This takes about 2 hours, reads 14 GB, and keeps about 2.5 GB:
+
+```bash
+uv run movie.py download
+```
+
+Load it into Qdrant. This takes about 3 hours on an Apple silicon Mac, and longer on CPU only:
+
+```bash
+uv run movie.py ingest
+```
+
+Then search:
+
+```bash
 uv run movie.py search "guy runs across america"
 ```
 
@@ -68,17 +85,17 @@ uv run movie.py like "Toy Story" --by dialogue
 
 Methods, from simplest to most complete:
 
-| Method | What it searches |
-|---|---|
-| `dialogue` | Meaning of the subtitles (dense vectors) |
-| `dialogue_keywords` | Words in the subtitles (BM25) |
-| `plot` | Meaning of the Wikipedia plot |
-| `title` | Words in the title |
-| `tags` | Meaning of the tags people gave the movie |
-| `tag_keywords` | Words in the tags (BM25) |
-| `hybrid` | Dialogue, plot, title and tags, fused with weighted Reciprocal Rank Fusion |
-| `popular` | Hybrid, nudged toward movies with more IMDb votes |
-| `reranked` | The best 50 from `popular` and the best 50 from plot search, reread by a cross-encoder; its order, the first order and IMDb votes vote together (default) |
+| Method                | What it searches                                                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dialogue`          | Meaning of the subtitles (dense vectors)                                                                                                                    |
+| `dialogue_keywords` | Words in the subtitles (BM25)                                                                                                                               |
+| `plot`              | Meaning of the Wikipedia plot                                                                                                                               |
+| `title`             | Words in the title                                                                                                                                          |
+| `tags`              | Meaning of the tags people gave the movie                                                                                                                   |
+| `tag_keywords`      | Words in the tags (BM25)                                                                                                                                    |
+| `hybrid`            | Dialogue, plot, title and tags, fused with weighted Reciprocal Rank Fusion                                                                                  |
+| `popular`           | Hybrid, nudged toward movies with more IMDb votes                                                                                                           |
+| `reranked`          | The best 50 from `popular` and the best 50 from plot search, reread by a cross-encoder; its order, the first order and IMDb votes vote together (default) |
 
 To run a search in the Qdrant console (http://localhost:6333/dashboard), print it as one request and paste it in:
 
@@ -90,18 +107,20 @@ This is the `popular` search: Qdrant does everything in one call. The reranker r
 
 ## Measure
 
+The first command uses `judgments.json`, the second uses `holdout.json`:
+
 ```bash
-uv run movie.py evaluate --detail     # judgments.json
-uv run movie.py evaluate --holdout    # holdout.json
+uv run movie.py evaluate --detail
+uv run movie.py evaluate --holdout
 ```
 
 `judgments.json` holds 112 vague descriptions and the movie each one should find. The settings were chosen with these. `holdout.json` holds 29 more that were kept aside. Results for the default search on all 44,415 movies:
 
-| Descriptions | Ranked first | Top 10 |
-|---|---|---|
-| `judgments.json`, written by people (29) | 9 | 23 |
-| `judgments.json`, written by Claude (83) | 70 | 83 |
-| `holdout.json`, written by Claude (29) | 20 | 27 |
+| Descriptions                               | Ranked first | Top 10 |
+| ------------------------------------------ | ------------ | ------ |
+| `judgments.json`, written by people (29) | 9            | 23     |
+| `judgments.json`, written by Claude (83) | 70           | 83     |
+| `holdout.json`, written by Claude (29)   | 20           | 27     |
 
 Descriptions from real people are clearly harder, so those are the ones worth collecting. Add your own to the file, or [send them in](https://docs.google.com/forms/d/e/1FAIpQLSe9OpNKSkxtbi18Hmzc2Us7lEB-NeTj3mqTxZYVyt5NBTdbmQ/viewform).
 
@@ -116,30 +135,30 @@ uv run movie.py compare-models
 
 All settings are in `config.py`. The common ones can be set as environment variables:
 
-| Variable | Default | What it changes |
-|---|---|---|
-| `QDRANT_URL` | `http://localhost:6333` | Your Qdrant, local or [Qdrant Cloud](https://cloud.qdrant.io) |
-| `QDRANT_API_KEY` | none | Only for Qdrant Cloud |
-| `PORT` | `8091` | Where the web page runs |
-| `DENSE_MODEL` | `BAAI/bge-small-en-v1.5` | Embedding model (re-ingest after changing it) |
-| `RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-12-v2` | Cross-encoder used by `reranked` |
-| `RERANK_POOL` | `50` | Candidates each first search hands to the cross-encoder |
-| `RERANK_POPULARITY` | `1` | How much IMDb votes count in the final order; `0` turns it off |
-| `POPULARITY` | `3` | How much IMDb votes count; `0` turns it off |
-| `FUSION_WEIGHTS` | `1,1,2,1,1,1` | How much dialogue meaning, dialogue keywords, plot meaning, title, tag meaning and tag keywords count in hybrid search |
-| `HNSW_EF` | `512` | Search effort; higher finds more true neighbors, slower |
+| Variable              | Default                            | What it changes                                                                                                        |
+| --------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `QDRANT_URL`        | `http://localhost:6333`          | Your Qdrant, local or [Qdrant Cloud](https://cloud.qdrant.io)                                                           |
+| `QDRANT_API_KEY`    | none                               | Only for Qdrant Cloud                                                                                                  |
+| `PORT`              | `8091`                           | Where the web page runs                                                                                                |
+| `DENSE_MODEL`       | `BAAI/bge-small-en-v1.5`         | Embedding model (re-ingest after changing it)                                                                          |
+| `RERANK_MODEL`      | `Xenova/ms-marco-MiniLM-L-12-v2` | Cross-encoder used by `reranked`                                                                                     |
+| `RERANK_POOL`       | `50`                             | Candidates each first search hands to the cross-encoder                                                                |
+| `RERANK_POPULARITY` | `1`                              | How much IMDb votes count in the final order; `0` turns it off                                                       |
+| `POPULARITY`        | `3`                              | How much IMDb votes count; `0` turns it off                                                                          |
+| `FUSION_WEIGHTS`    | `1,1,2,1,1,1`                    | How much dialogue meaning, dialogue keywords, plot meaning, title, tag meaning and tag keywords count in hybrid search |
+| `HNSW_EF`           | `512`                            | Search effort; higher finds more true neighbors, slower                                                                |
 
 ## How it works
 
-| File | Step |
-|---|---|
-| `movie.py` | The command: `download`, `ingest`, `serve`, `search`, `like`, `evaluate`, `compare-models` |
-| `download.py` | Download the movie list and plots, add Wikipedia summaries and MovieLens tags, read the subtitle archive's file list, fetch one subtitle file per movie, clean it |
-| `ingest.py` | Create the collection, chunk, embed, upload |
-| `search.py` | Every search method, filters, reranking, recommendations |
-| `app.py`, `page.html` | The web page |
-| `evaluate.py` | Scoring against `judgments.json`, and model comparison |
-| `config.py` | Every setting |
+| File                      | Step                                                                                                                                                              |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `movie.py`              | The command: `download`, `ingest`, `serve`, `search`, `like`, `evaluate`, `compare-models`                                                          |
+| `download.py`           | Download the movie list and plots, add Wikipedia summaries and MovieLens tags, read the subtitle archive's file list, fetch one subtitle file per movie, clean it |
+| `ingest.py`             | Create the collection, chunk, embed, upload                                                                                                                       |
+| `search.py`             | Every search method, filters, reranking, recommendations                                                                                                          |
+| `app.py`, `page.html` | The web page                                                                                                                                                      |
+| `evaluate.py`           | Scoring against `judgments.json`, and model comparison                                                                                                          |
+| `config.py`             | Every setting                                                                                                                                                     |
 
 Wikipedia's article introductions say what a movie is about in a sentence or two, the way people describe films, so they become extra plot points. They come from Wikimedia's snapshot of English Wikipedia: 41 files, read one at a time and deleted, so the API never gets thousands of requests.
 
@@ -149,7 +168,7 @@ The subtitle archive is a 13.7 GB zip. A zip keeps its file list at the end, so 
 
 ## Limits
 
-- No movies after 2018: the subtitle archive ends there. Version 2 will add newer ones.
+- Almost no modern movies: the subtitle archive ends in 2018, and its last two years are thin. There are 1,577 movies from 2016, 452 from 2017, 6 from 2018, and only 3 newer ones. Version 2 will add the modern ones.
 - About 10,000 mostly obscure movies have no plot or introduction, so they are harder to find.
 - Popular movies get a boost, so an obscure one can be pushed down. Set `POPULARITY=0` and `RERANK_POPULARITY=0` to turn that off.
 
