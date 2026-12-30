@@ -1,0 +1,10 @@
+# Local Qdrant for the Music Search demo. Works with `docker compose up -d` or `podman compose up -d`.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: music-search-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./data/qdrant_storage:/qdrant/storage:Z
