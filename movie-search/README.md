@@ -1,8 +1,8 @@
-# Movie Vector
+# Movie Search
 
-Find a movie from a vague memory, like "guy runs across america" or "Mr. Takagi will not be joining us for the rest of his life". Movie Vector searches what the characters say (subtitles), what happens (Wikipedia plots and summaries), what people remember (MovieLens tags), and the titles of about 44,000 feature films, all in one [Qdrant](https://qdrant.tech) collection on your laptop.
+Find a movie from a vague memory, like "guy runs across america" or "Mr. Takagi will not be joining us for the rest of his life". Movie Search searches what the characters say (subtitles), what happens (Wikipedia plots and summaries), what people remember (MovieLens tags), and the titles of about 44,000 feature films, all in one [Qdrant](https://qdrant.tech) collection on your laptop.
 
-**New here? Start with the blog post, [Finding a Movie You Can Only Half Remember](https://sachinfrayne.com/blogs/movie-vector.html).** It walks you through how the demo works, with links into this code.
+**New here? Start with the blog post, [Finding a Movie You Can Only Half Remember](https://sachinfrayne.com/blogs/movie-search.html).** It walks you through how the demo works, with links into this code.
 
 **Help with version 2:** it will add the modern movies, and it needs vaguer descriptions to test against. [Send yours](https://docs.google.com/forms/d/e/1FAIpQLSe9OpNKSkxtbi18Hmzc2Us7lEB-NeTj3mqTxZYVyt5NBTdbmQ/viewform), it takes a minute.
 
@@ -45,6 +45,16 @@ With `--limit`, the download skips the Wikipedia introductions, which take most 
 Both commands are safe to stop and rerun; they pick up where they left off.
 
 ## Search
+
+Open the web page, then go to http://localhost:8091:
+
+```bash
+uv run movie.py serve
+```
+
+Type what you remember, filter by genre, year, actor, or director, and see which searches found each movie. **Compare side by side** shows what dialogue, plot, tags, and everything together each find. The page runs only on your computer. Please don't host it: most of the data is for non-commercial use, and the results show short passages from subtitles.
+
+Or search from the terminal:
 
 ```bash
 uv run movie.py search "secret organisation that fights aliens and yet nobody knows they exist"
@@ -110,6 +120,7 @@ All settings are in `config.py`. The common ones can be set as environment varia
 |---|---|---|
 | `QDRANT_URL` | `http://localhost:6333` | Your Qdrant, local or [Qdrant Cloud](https://cloud.qdrant.io) |
 | `QDRANT_API_KEY` | none | Only for Qdrant Cloud |
+| `PORT` | `8091` | Where the web page runs |
 | `DENSE_MODEL` | `BAAI/bge-small-en-v1.5` | Embedding model (re-ingest after changing it) |
 | `RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-12-v2` | Cross-encoder used by `reranked` |
 | `RERANK_POOL` | `50` | Candidates each first search hands to the cross-encoder |
@@ -122,10 +133,11 @@ All settings are in `config.py`. The common ones can be set as environment varia
 
 | File | Step |
 |---|---|
-| `movie.py` | The command: `download`, `ingest`, `search`, `like`, `evaluate`, `compare-models` |
+| `movie.py` | The command: `download`, `ingest`, `serve`, `search`, `like`, `evaluate`, `compare-models` |
 | `download.py` | Download the movie list and plots, add Wikipedia summaries and MovieLens tags, read the subtitle archive's file list, fetch one subtitle file per movie, clean it |
 | `ingest.py` | Create the collection, chunk, embed, upload |
 | `search.py` | Every search method, filters, reranking, recommendations |
+| `app.py`, `page.html` | The web page |
 | `evaluate.py` | Scoring against `judgments.json`, and model comparison |
 | `config.py` | Every setting |
 

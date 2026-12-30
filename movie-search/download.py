@@ -281,7 +281,7 @@ def wikipedia_intros(titles):
         batch = titles[k:k + 20]
         params = {"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": 20,
                   "redirects": 1, "format": "json", "formatversion": 2, "titles": "|".join(batch)}
-        req = urllib.request.Request(WIKI_API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": "movie-vector-demo/0.1"})
+        req = urllib.request.Request(WIKI_API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": "movie-search-demo/0.1"})
         for attempt in range(6):
             time.sleep(6.5)  # stay under 10 requests a minute
             try:

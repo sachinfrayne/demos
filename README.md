@@ -4,4 +4,4 @@ Small, complete demos of search with [Qdrant](https://qdrant.tech). Each folder 
 
 | Demo | What it does | Blog |
 |---|---|---|
-| [movie-vector](movie-vector/) | Find a movie from a vague memory by searching the subtitles, plots, and tags of about 44,000 films | [Finding a Movie You Can Only Half Remember](https://sachinfrayne.com/blogs/movie-vector.html) |
+| [movie-search](movie-search/) | Find a movie from a vague memory by searching the subtitles, plots, and tags of about 44,000 films | [Finding a Movie You Can Only Half Remember](https://sachinfrayne.com/blogs/movie-search.html) |

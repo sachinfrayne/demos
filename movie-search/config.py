@@ -4,12 +4,14 @@ import os
 import sys
 from pathlib import Path
 
-DATA = Path(os.environ.get("MOVIE_VECTOR_DATA", Path(__file__).resolve().parent / "data"))
+DATA = Path(os.environ.get("MOVIE_SEARCH_DATA", Path(__file__).resolve().parent / "data"))
 
 # Qdrant
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
 QDRANT_API_KEY = os.environ.get("QDRANT_API_KEY")  # only for Qdrant Cloud
 COLLECTION = os.environ.get("COLLECTION", "movies")
+
+PORT = int(os.environ.get("PORT", "8091"))  # the web page
 
 # Sources
 OPUS_ZIP = "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/raw/en.zip"

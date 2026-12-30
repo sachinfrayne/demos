@@ -1,8 +1,8 @@
-# Local Qdrant for the Movie Vector demo. Works with `docker compose up -d` or `podman compose up -d`.
+# Local Qdrant for the Movie Search demo. Works with `docker compose up -d` or `podman compose up -d`.
 services:
   qdrant:
     image: qdrant/qdrant:v1.20.3
-    container_name: movie-vector-qdrant
+    container_name: movie-search-qdrant
     ports:
       - "6333:6333"
       - "6334:6334"

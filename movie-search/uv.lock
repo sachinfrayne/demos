@@ -468,7 +468,7 @@ wheels = [
 ]
 
 [[package]]
-name = "movie-vector"
+name = "movie-search"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

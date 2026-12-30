@@ -1,5 +1,5 @@
 [project]
-name = "movie-vector"
+name = "movie-search"
 version = "0.1.0"
 description = "Find a movie from a vague memory by searching what its characters say, with Qdrant"
 requires-python = ">=3.11,<3.14"

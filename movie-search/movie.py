@@ -1,7 +1,8 @@
-"""Movie Vector command line. Run it with uv from this folder:
+"""Movie Search command line. Run it with uv from this folder:
 
     uv run movie.py download                 get the movie list, plots, tags, and subtitles
     uv run movie.py ingest                   load everything into Qdrant
+    uv run movie.py serve                    open the page on http://localhost:8091
     uv run movie.py search "a sentence"      find movies
     uv run movie.py like "The Mask"          more movies like this one
     uv run movie.py evaluate                 score every search method
@@ -38,6 +39,8 @@ def main():
     p.add_argument("--plots-only", action="store_true", help="only plot chunks, for comparing models")
     p.add_argument("--refresh-plots", action="store_true", help="re-embed plots and summaries in an existing collection")
     p.add_argument("--add-tags", action="store_true", help="add MovieLens tags to an existing collection")
+
+    sub.add_parser("serve", help="open the web page")
 
     filters = argparse.ArgumentParser(add_help=False)
     filters.add_argument("--genre", help="e.g. Animation, Horror, Comedy")
@@ -78,6 +81,9 @@ def main():
         if a.add_tags:
             return ingest.add_tags(a.collection)
         ingest.run(a.limit, a.model, a.collection, a.plots_only, a.refresh_plots)
+    elif a.command == "serve":
+        import app
+        app.run()
     elif a.command in ("search", "like"):
         import search
         flt = search.movie_filter(a.genre, a.year_from, a.year_to, a.actor, a.director)
